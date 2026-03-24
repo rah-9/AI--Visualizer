@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+spacy
+transformers
+diffusers
+accelerate
+safetensors
+torch
+torchvision
+pydantic
+huggingface_hub

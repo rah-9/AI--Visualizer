@@ -1,0 +1,22 @@
+# Virtual environment
+venv/
+.env
+
+# Python byte-code
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Application Generated Images
+static/generated_images/*
+!static/generated_images/.gitkeep
+
+# Local ML Model Cache (Multi-GB)
+models/
+.cache/
+
+# IDE files
+.vscode/
+.idea/
+.DS_Store

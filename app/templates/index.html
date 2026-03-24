@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pitch Visualizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 relative">
+    <!-- Decorative background elements -->
+    <div class="absolute top-0 right-0 -z-10 w-full h-full overflow-hidden bg-slate-50 pointer-events-none">
+        <div class="absolute top-[-10%] right-[-5%] w-[40%] h-[40%] rounded-full bg-indigo-100/50 blur-3xl mix-blend-multiply"></div>
+        <div class="absolute bottom-[-10%] left-[-5%] w-[40%] h-[40%] rounded-full bg-blue-100/50 blur-3xl mix-blend-multiply"></div>
+    </div>
+
+    <div class="max-w-3xl mx-auto px-4 py-16">
+        <header class="text-center mb-12">
+            <div class="inline-block p-4 bg-indigo-600 rounded-3xl mb-6 shadow-xl shadow-indigo-600/20 transform rotate-3">
+                <svg class="w-10 h-10 text-white transform -rotate-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            </div>
+            <h1 class="text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">The Pitch Visualizer</h1>
+            <p class="text-lg text-slate-500 font-medium">Convert narrative text into a stunning visual storyboard using Local AI.</p>
+        </header>
+
+        <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden p-8 border border-white">
+            <form action="/generate" method="POST">
+                <div class="mb-6">
+                    <label class="block text-slate-900 font-bold mb-3">Narrative Text</label>
+                    <textarea name="text" rows="6" required class="w-full px-5 py-4 bg-slate-50 border border-slate-200 text-slate-800 rounded-2xl focus:outline-none focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all resize-none shadow-inner" placeholder="Enter your pitch text here (at least 3-5 sentences for best results). Example: Our hero arrives in the futuristic city. The neon lights reflect off the wet pavement..."></textarea>
+                </div>
+                
+                <div class="mb-10">
+                    <label class="block text-slate-900 font-bold mb-3">Visual Style</label>
+                    <div class="relative group">
+                        <select name="style" class="w-full appearance-none px-5 py-4 bg-slate-50 border border-slate-200 text-slate-800 rounded-2xl focus:outline-none focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all cursor-pointer">
+                            <option value="Photorealistic">Photorealistic Studio Photography</option>
+                            <option value="Anime">Anime Presentation (Studio Ghibli)</option>
+                            <option value="Digital Art">Digital Art Illustration</option>
+                            <option value="Comic Book">Comic Book Graphic Novel</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-5 text-slate-400 group-hover:text-indigo-600 transition-colors">
+                            <svg class="fill-current h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-slate-900 hover:bg-indigo-600 text-white font-bold text-lg py-4 px-6 rounded-2xl shadow-xl shadow-slate-900/20 transform transition-all hover:-translate-y-1 hover:shadow-indigo-600/30 flex justify-center items-center gap-2">
+                    Generate Storyboard
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </form>
+        </div>
+        
+        <div class="text-center mt-12 text-sm text-slate-400">
+            Powered by local HuggingFace ML Models (Transformers + Diffusers + SpaCy)
+        </div>
+    </div>
+</body>
+</html>
